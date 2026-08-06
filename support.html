@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AisleCue — Support</title>
+<style>
+  :root {
+    --canvas: #F3EEE4; --surface: #FFF9F8; --ink: #221E1B; --ink-2: #6A6153;
+    --location: #0D5B5C; --border: #E2D8C9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #16130F; --surface: #211C17; --ink: #F3EEE4; --ink-2: #A99C88;
+      --location: #179FA1; --border: #332C24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 16px 80px;
+    background: var(--canvas); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  header svg { width: 52px; height: 52px; flex: none; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 40px 0 8px; }
+  h3 { font-size: 17px; line-height: 1.4; margin: 24px 0 4px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--location); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 24px; margin: 24px 0;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  footer { color: var(--ink-2); font-size: 15px; margin-top: 48px;
+           border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 1024 1024" aria-hidden="true">
+      <g transform="translate(512 512) scale(1.04478) translate(-512 -525)">
+        <path fill="var(--location)" d="M512 860 L311.1 588.8 A250 250 0 1 1 712.9 588.8 Z"/>
+        <g fill="var(--canvas)">
+          <circle cx="380" cy="358" r="16"/>
+          <rect x="430" y="343" width="225" height="30" rx="15"/>
+          <circle cx="380" cy="440" r="16"/>
+          <rect x="430" y="425" width="195" height="30" rx="15"/>
+          <rect x="430" y="507" width="210" height="30" rx="15"/>
+        </g>
+        <path fill="none" stroke="#7A9D1B" stroke-width="26" stroke-linecap="round"
+              stroke-linejoin="round" d="M352 522 L372 543 L410 497"/>
+      </g>
+    </svg>
+    <h1>AisleCue — Support</h1>
+  </header>
+
+  <div class="card">
+    <p>Something not working, or an idea for the app? Email
+    <a href="mailto:aislecue@gmail.com">aislecue@gmail.com</a> and describe what
+    you expected to happen and what happened instead.</p>
+  </div>
+
+  <h2>How AisleCue works</h2>
+  <p>Add what you need to buy to your list. Add the stores you actually shop at by
+  searching for them or tapping their location on the map. When you walk into one
+  of those stores, your phone reminds you of the list — even if the app is closed.</p>
+
+  <h2>Common questions</h2>
+
+  <h3>The reminder didn't go off when I got to the store</h3>
+  <p>In almost every case this is a permission issue. AisleCue needs location
+  access set to <strong>Always</strong>, not "While Using the App" — the app is
+  closed when you walk in, so "While Using" cannot fire anything. Check
+  <em>Settings → AisleCue → Location</em> and set it to <em>Always</em>. Also make
+  sure <em>Precise Location</em> is on; without it iOS cannot tell that you crossed
+  into a specific store.</p>
+  <p>It can also take a minute or two after you arrive. iOS decides when to check
+  your position, and it deliberately waits to save battery.</p>
+
+  <h3>The reminder appeared but made no sound</h3>
+  <p>If the notification arrives silently, something on the device side is
+  muting it rather than the app. Check, in this order:</p>
+  <ul>
+    <li><strong>iPhone Mirroring / "Show on Mac".</strong> If your Mac is in use
+    and your iPhone is locked, iOS forwards notifications to the Mac and silences
+    them on the phone. Turn it off in <em>Settings → Notifications → AisleCue →
+    Show on Mac</em>.</li>
+    <li><strong>Apple Watch.</strong> While you are wearing it, notifications go
+    to the watch and the phone stays quiet.</li>
+    <li><strong>Focus modes</strong> and <em>Scheduled Summary</em>.</li>
+    <li><strong>Ringer volume</strong> — it is separate from media volume, and the
+    side switch silences it.</li>
+    <li>In AisleCue's own <em>Settings</em>, check that sound is on, then use
+    <em>Test</em> to hear the tone immediately.</li>
+  </ul>
+
+  <h3>Store search returns nothing</h3>
+  <p>Search needs an internet connection. If you are offline, or you would rather
+  not search, add the store by tapping its location directly on the map — that
+  works without any network request.</p>
+
+  <h3>Can I add more stores?</h3>
+  <p>AisleCue monitors up to five stores. This is a deliberate limit: iOS only
+  watches a small number of regions per app, and keeping the list short keeps the
+  reminders reliable.</p>
+
+  <h3>Does the app drain my battery?</h3>
+  <p>No. AisleCue does not track your position continuously. It hands the store
+  areas to iOS, which wakes the app only when you cross into one — the same
+  low-power mechanism the system uses for its own location reminders.</p>
+
+  <h3>How do I delete my data?</h3>
+  <p>Everything the app stores lives on your phone. Deleting AisleCue deletes all
+  of it. There is no account and no server copy.</p>
+
+  <h2>Privacy</h2>
+  <p>See the <a href="./">privacy policy</a>.</p>
+
+  <footer>AisleCue is an independent app for iOS.</footer>
+</main>
+</body>
+</html>
