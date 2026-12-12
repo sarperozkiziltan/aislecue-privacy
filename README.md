@@ -15,7 +15,8 @@ the app:
 - no accounts and no backend — everything lives in the on-device SQLite database;
 - location is monitored by iOS on the device for geofencing and is never sent to
   the developer;
-- store *search* does leave the device: the typed text and the user's current
-  coordinates go to the Google Places API;
+- nothing reaches the developer or any third party: store search is Apple's
+  MapKit search (MKLocalSearch) — the typed text and search area go to Apple only.
+  It replaced the Google Places search in December 2026;
 - reminders are local notifications, never push;
 - no analytics, crash-reporting, advertising or tracking SDKs are bundled.
